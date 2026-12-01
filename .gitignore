@@ -1,0 +1,10 @@
+# Runtime data (created on first run: JSON store, CSRF secret, caches, uploads)
+/data/
+*.log
+*.tmp
+*.lock
+.env
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

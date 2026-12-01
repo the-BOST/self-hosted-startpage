@@ -1,0 +1,26 @@
+# Self-hosted Startpage — configuration Apache de la racine (nécessite AllowOverride All)
+# Le VirtualHost (voir README.md) contient les mêmes protections, au cas où
+# les .htaccess seraient désactivés.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+# Fichiers sensibles ou inutiles côté navigateur
+<FilesMatch "(^\.|\.(md|sql|sqlite|sqlite-wal|sqlite-shm|key|log|ini|sh|dist)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Assets versionnés (?v=...) : cache long
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+AddType font/woff2 .woff2
+AddType text/javascript .js .mjs
