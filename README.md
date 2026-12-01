@@ -2,6 +2,8 @@
 
 A self-hosted browser start page inspired by start.me: tabs, translucent widget cards (bookmarks, notes, RSS, clock), locally cached favicons, Brave search and JSON/HTML import-export. Plain PHP with JSON-file storage: no database, no framework, no external resources loaded by the browser. The interface is in French.
 
+![Screenshot](docs/screenshot.png)
+
 ## Installation
 
 Requirements: PHP 8.0+, a web server (Apache recommended, `AllowOverride All`) and outbound Internet access for favicons/RSS. The `curl`, `mbstring`, `gd`, `xml` extensions are optional (fallbacks are built in).
